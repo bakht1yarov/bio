@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Cabinet+Grotesk:wght@300;400;500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=DM+Sans:wght@300;400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#0a0a0a;--accent:#d4f542;--white:#f5f5f0;--gray:#2a2a2a}
+  body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:24px 48px;position:fixed;width:100%;top:0;z-index:100;background:rgba(10,10,10,.8);backdrop-filter:blur(20px);border-bottom:1px solid #1a1a1a}
+  .logo{font-family:'Unbounded',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:2px;color:var(--accent)}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.85rem;transition:.2s;letter-spacing:.5px}
+  .nav-links a:hover{color:var(--white)}
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 48px 60px;position:relative}
+  .hero::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(212,245,66,.06),transparent 70%);border-radius:50%;pointer-events:none}
+  .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #2a2a2a;border-radius:100px;padding:6px 16px;font-size:.75rem;color:rgba(255,255,255,.4);margin-bottom:32px;letter-spacing:1px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  h1{font-family:'Unbounded',sans-serif;font-size:clamp(2.5rem,7vw,6rem);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:28px}
+  h1 span{color:var(--accent)}
+  .hero-sub{color:rgba(255,255,255,.4);font-size:1.05rem;max-width:460px;line-height:1.7;margin-bottom:44px;font-weight:300}
+  .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:var(--accent);color:#000;border:none;padding:14px 32px;border-radius:8px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;letter-spacing:.5px;transition:.2s}
+  .btn-primary:hover{background:#c5e030;transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--white);border:1px solid #2a2a2a;padding:14px 32px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;cursor:pointer;letter-spacing:.5px;transition:.2s}
+  .btn-outline:hover{border-color:rgba(255,255,255,.3)}
+  .skills{padding:80px 48px;border-top:1px solid #1a1a1a}
+  .section-label{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:40px;text-align:center}
+  .skills-grid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:700px;margin:0 auto}
+  .skill-chip{border:1px solid #2a2a2a;border-radius:8px;padding:10px 20px;font-size:.85rem;color:rgba(255,255,255,.6);transition:.2s;cursor:default}
+  .skill-chip:hover{border-color:var(--accent);color:var(--accent)}
+  .projects{padding:80px 48px;border-top:1px solid #1a1a1a}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:900px;margin:0 auto;margin-top:40px}
+  .proj-card{background:#111;border:1px solid #1a1a1a;border-radius:14px;padding:28px;transition:.3s;cursor:pointer}
+  .proj-card:hover{border-color:#2a2a2a;transform:translateY(-4px)}
+  .proj-icon{font-size:2rem;margin-bottom:16px;display:block}
+  .proj-name{font-weight:600;color:var(--white);margin-bottom:8px}
+  .proj-desc{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.6}
+  .proj-tag{display:inline-block;margin-top:14px;font-size:.7rem;color:var(--accent);border:1px solid rgba(212,245,66,.2);padding:3px 10px;border-radius:100px;letter-spacing:.5px}
+  .contact{padding:80px 48px;text-align:center;border-top:1px solid #1a1a1a}
+  .contact h2{font-family:'Unbounded',sans-serif;font-size:clamp(1.5rem,4vw,3rem);font-weight:900;margin-bottom:16px}
+  .contact p{color:rgba(255,255,255,.4);margin-bottom:32px;max-width:400px;margin-left:auto;margin-right:auto;font-weight:300}
+  .social-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .social-btn{border:1px solid #2a2a2a;border-radius:8px;padding:12px 24px;font-size:.85rem;color:rgba(255,255,255,.5);cursor:pointer;transition:.2s;background:transparent}
+  .social-btn:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">DEV.IO</div>
+  <div class="nav-links"><a href="#">Work</a><a href="#">About</a><a href="#">Blog</a><a href="#">Contact</a></div>
+</nav>
+<section class="hero">
+  <div class="tag"><div class="dot"></div>Available for work</div>
+  <h1>Creative<br><span>Developer</span><br>& Designer</h1>
+  <p class="hero-sub">I build beautiful, fast, and accessible digital experiences that people actually enjoy using.</p>
+  <div class="btn-row">
+    <button class="btn-primary">View Projects →</button>
+    <button class="btn-outline">Download CV</button>
+  </div>
+</section>
+<section class="skills">
+  <div class="section-label">Tech Stack</div>
+  <div class="skills-grid">
+    <div class="skill-chip">HTML & CSS</div><div class="skill-chip">JavaScript</div><div class="skill-chip">React</div>
+    <div class="skill-chip">Node.js</div><div class="skill-chip">TypeScript</div><div class="skill-chip">Figma</div>
+    <div class="skill-chip">Next.js</div><div class="skill-chip">TailwindCSS</div><div class="skill-chip">PostgreSQL</div>
+    <div class="skill-chip">Git & GitHub</div><div class="skill-chip">REST APIs</div><div class="skill-chip">GraphQL</div>
+  </div>
+</section>
+<section class="projects">
+  <div class="section-label">Selected Work</div>
+  <div class="projects-grid">
+    <div class="proj-card"><span class="proj-icon">🛍</span><div class="proj-name">E-Commerce Platform</div><div class="proj-desc">Full-stack shopping platform with real-time inventory and payment integration.</div><span class="proj-tag">React · Node.js</span></div>
+    <div class="proj-card"><span class="proj-icon">📊</span><div class="proj-name">Analytics Dashboard</div><div class="proj-desc">Data visualization dashboard with live charts and customizable widgets.</div><span class="proj-tag">D3.js · TypeScript</span></div>
+    <div class="proj-card"><span class="proj-icon">🤖</span><div class="proj-name">AI Chat Application</div><div class="proj-desc">Conversational AI app with context memory and multi-model support.</div><span class="proj-tag">Next.js · OpenAI</span></div>
+    <div class="proj-card"><span class="proj-icon">🎵</span><div class="proj-name">Music Streaming App</div><div class="proj-desc">Spotify-inspired streaming platform with playlists and social features.</div><span class="proj-tag">React Native</span></div>
+  </div>
+</section>
+<section class="contact">
+  <h2>Let's Build<br>Something Great</h2>
+  <p>Open to freelance projects, full-time roles, and interesting collaborations.</p>
+  <button class="btn-primary" style="margin-bottom:24px">hello@devio.com →</button>
+  <div class="social-row">
+    <button class="social-btn">GitHub</button><button class="social-btn">LinkedIn</button><button class="social-btn">Twitter</button><button class="social-btn">Dribbble</button>
+  </div>
+</section>
+</body>
+</html>
